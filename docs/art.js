@@ -134,7 +134,7 @@
     var f = function (v) { return (v < 0 ? MINUS : '+') + Math.abs(v).toFixed(2); };
     if (k === 'dist') read.innerHTML = '<b>' + near.toLocaleString('en') + '</b> of ' + N.toLocaleString('en') + ' towns lie within 25 km of a construction site.';
     else read.innerHTML = 'Average change, towns within 25 km: <b>' + f(s1 / n1) + '</b><br>All other towns: <b>' + f(s2 / n2) + '</b> <span class="u">(standard deviations, ' + (adj ? 'against each town\'s own district average' : 'raw, no controls') + ')</span>';
-    note.textContent = adj && view > 0 ? 'Each town is compared with the average of its own district, the comparison the regressions make. Regional gaps, like the blue in the west, drop out.' : VIEWS[view].note;
+    note.textContent = adj && view > 0 ? 'Each town is compared with the average of its own district, as the district fixed effects in the regressions do. Regional gaps, like the blue in the west, drop out. Unlike the regressions, the map does not also hold town size, unemployment or the earlier vote fixed.' : VIEWS[view].note;
   }
 
   var LABELS = [['Closeness to the highways', 'bright = near a construction site'], ['Sep 1930 to Mar 1933', 'before building'], ['Mar to Nov 1933', 'little built yet'], ['Nov 1933 to Aug 1934', 'building under way']];
@@ -191,7 +191,7 @@
     } else selEl.innerHTML = '<span class="u">Click or tap a town to pin it. It stays in place while you change the period, so you can watch its colour change.</span>';
     if (i < 0) { tip.hidden = true; return; }
     octx.strokeStyle = '#ebe8e1'; octx.lineWidth = i === pin ? 2 : 1.2; octx.beginPath(); octx.arc(px[i], py[i], rad[i] + 4, 0, 6.2832); octx.stroke();
-    var k = VIEWS[view].key, line = k === 'dist' ? '' : (adj ? '<br>Against district average: <b>' : '<br>Change in support: <b>') + sd(val(k, i)) + '</b>';
+    var k = VIEWS[view].key, line = k === 'dist' ? '' : (adj ? '<br>Against district average: <b>' : '<br>Change against the average town: <b>') + sd(val(k, i)) + '</b>';
     tip.innerHTML = '<strong>' + (names[i] || 'Town in district ' + C.dist_id[i]) + '</strong><br>' + C.dist[i].toFixed(1) + ' km from a construction site' + line;
     tip.hidden = false;
     var tw = tip.offsetWidth, th = tip.offsetHeight, x = px[i] + 14, y = py[i] - th - 10;
