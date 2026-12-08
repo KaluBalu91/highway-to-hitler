@@ -91,7 +91,7 @@
       out += '<g data-k="' + i + '" opacity="' + (on ? 1 : 0.4) + '" style="cursor:pointer"><title>' + specNames[i] + ': ' + f(r.beta, 4) + ' (SE ' + r.se.toFixed(4) + '), adjusted R squared ' + r.adjR2.toFixed(3) + '</title>' +
         '<rect x="0" y="' + (cy - 38) + '" width="' + W + '" height="62" fill="transparent"/>' +
         txt(L, cy - 24, specNames[i], { size: 13, weight: on ? 600 : 400 }) +
-        txt(W - R, cy - 24, 'R² ' + Math.round(r.adjR2 * 100) + '%', { size: 12, anchor: 'end', fill: 'var(--ash)' }) +
+        txt(W - R, cy - 24, 'Adj. R² ' + Math.round(r.adjR2 * 100) + '%', { size: 12, anchor: 'end', fill: 'var(--ash)' }) +
         ci(x, cy, r.beta - 1.96 * r.se, r.beta + 1.96 * r.se, col) +
         '<circle cx="' + x(r.beta).toFixed(1) + '" cy="' + cy + '" r="' + (on ? 7 : 5) + '" fill="' + col + '"/>' +
         txt(x(r.beta), cy + 22, f(r.beta, 3), { size: 13, anchor: 'middle', weight: 600, fill: col }) + '</g>';
@@ -190,7 +190,7 @@
       '<g data-o="0" style="opacity:' + op(0) + '"><title>' + a[0].label + ': ' + f(a[0].beta, 3) + ' (SE ' + a[0].se.toFixed(3) + '), ' + pf(a[0].p) + '</title>' + chip((bxr + cx) / 2 + 4, (by + yA) / 2, 'Yes', f(a[0].beta, 2), 'var(--signal)') + '</g>' +
       '<g data-o="1" style="opacity:' + op(1) + '"><title>' + a[1].label + ': ' + f(a[1].beta, 5) + ' (SE ' + a[1].se.toFixed(5) + '), ' + pf(a[1].p) + '</title>' + chip((ax + bxl) / 2 - 4, (by + yA) / 2, 'No', f(a[1].beta, 4), 'var(--ash)') + '</g>' +
       box(A_, 'Closer to a highway under construction', 'var(--paint)') +
-      box(B_, 'Unemployment falls more', 'var(--ash)') +
+      box(B_, 'Change in unemployment', 'var(--ash)') +
       box(C_, 'Support for the regime rises more', 'var(--paint)');
     s.geo = [
       { x1: bxr, y1: by + 2, x2: cx, y2: yA - 6 },
