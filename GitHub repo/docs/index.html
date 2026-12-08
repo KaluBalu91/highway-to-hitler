@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highway to Hitler Explained</title>
+<meta name="description" content="Did building the Autobahn win votes for the Nazi regime? An interactive replication of Voigtländer and Voth (2026), with a stress test of our own.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Chapters">
+  <a class="brand" href="#top">Highway to Hitler, explained</a>
+  <div class="links">
+    <a href="#map">Map</a>
+    <a href="#timing">Timing</a>
+    <a href="#size">Size</a>
+    <a href="#cause">Cause</a>
+    <a href="#why">Why</a>
+    <a href="#stress">Stress test</a>
+    <a href="#exam">Exam</a>
+    <a href="#check">Replication</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">Replication of Voigtländer and Voth (2026), AEJ: Applied Economics</p>
+    <h1>Can a highway buy a dictatorship's <em>popularity?</em></h1>
+    <p class="lede">Germany began building the Autobahn in 1933, while the Nazi regime was tightening its grip. The original study finds that towns near construction sites became more supportive of the regime. We rebuilt its main results from the authors' data and pushed on them to see how far they hold.</p>
+    <p class="headline-result">
+      <span class="num" id="heroNum">1.1 to 2.8</span>
+      <span>points of vote share. That is how much less support towns 100 km from a construction site gained than towns right beside one, depending on the controls.</span>
+    </p>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<section class="glance" id="glance" aria-labelledby="glanceH">
+  <div class="wrap">
+    <div class="glance-box">
+      <p class="kicker">Paper at a glance</p>
+      <h2 class="h-sm" id="glanceH">The study in 30 seconds</h2>
+      <div class="glance-grid">
+        <div>
+          <h3>The question</h3>
+          <p>When Nazi Germany started building the Autobahn in 1933, did people living near the construction sites become more supportive of the regime?</p>
+        </div>
+        <div>
+          <h3>How the authors answer it</h3>
+          <p>They compare about 3,200 towns near and far from the building sites, before and after work began. To rule out that roads were simply built where support was already rising, they also use the routes that the terrain alone would suggest.</p>
+        </div>
+      </div>
+      <h3>Three takeaways</h3>
+      <ol class="glance-list">
+        <li><b>Towns closer to construction became more supportive, but only once building started.</b> Before construction there is no gap between near and far towns.</li>
+        <li><b>Local jobs do not explain it.</b> Unemployment did not fall more near the roads. The authors argue the highways worked as propaganda, a visible sign that the regime was delivering.</li>
+        <li><b>Our rebuild from the authors' data matches the paper.</b> The effect survives our own test of dropping one district at a time, but it shrinks as more town characteristics are taken into account.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="map" id="map" aria-labelledby="mapH">
+  <div class="wrap maphead">
+    <p class="kicker">The map</p>
+    <h2 id="mapH">Every town, one picture</h2>
+    <p class="lede-sm">Each dot is one of 3,231 German towns, sized by population. The silver lines are the highway sections under construction. Colour shows how support for the regime changed in each period compared with the average town: amber for a bigger gain, blue for a smaller one. Press play to step through the periods, or click a town to pin it and watch its colour change.</p>
+  </div>
+  <div class="maplayer">
+    <div class="mapstage" id="mapStage">
+      <canvas id="mapC" role="img" aria-label="Map of 3,231 German towns coloured by change in support for the regime, with highway sections under construction drawn as lines. The text around it gives the averages."></canvas>
+      <canvas id="mapO" aria-hidden="true"></canvas>
+      <div class="mapyear" id="mapYear" aria-hidden="true"></div>
+      <div class="maptip" id="mapTip" hidden></div>
+    </div>
+    <div class="mapui">
+      <div class="tabs" id="mapViews" role="group" aria-label="Choose what the map shows">
+        <button class="chip" aria-pressed="true">Closeness</button>
+        <button class="chip" aria-pressed="false">1930 to Mar 33</button>
+        <button class="chip" aria-pressed="false">Mar to Nov 33</button>
+        <button class="chip" aria-pressed="false">Nov 33 to 1934</button>
+      </div>
+      <button class="chip mapadj" id="mapAdj" type="button" aria-pressed="false">Same region</button>
+      <p class="mapnote" id="mapNote"></p>
+      <p class="result" id="mapRead" aria-live="polite"></p>
+      <div class="mapsel" id="mapSel" aria-live="polite"></div>
+      <div class="mapfoot">
+        <button class="chip" id="mapPlay" type="button" aria-pressed="false">▶ Play</button>
+        <input id="mapFind" type="search" list="townList" placeholder="Find a town" aria-label="Find a town by name" autocomplete="off" spellcheck="false">
+        <datalist id="townList"></datalist>
+      </div>
+      <p class="small">A first look, not proof. Raw averages ignore everything else that differs between towns. The next chapters test it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="intro wrap">
+  <h2 class="h-sm">What we measure</h2>
+  <dl class="defs">
+    <div><dt>Unit</dt><dd>About 3,200 German towns.</dd></div>
+    <div><dt>Outcome</dt><dd>The share of all eligible voters who voted yes for the regime, so people who stayed home count as opposition. Each vote is standardised, which makes different elections comparable. The main result uses the change from the November 1933 election to the August 1934 plebiscite, measured in standard deviations.</dd></div>
+    <div><dt>Exposure</dt><dd>Distance in kilometres from a town to the nearest highway section under construction.</dd></div>
+  </dl>
+  <p class="caution">In November 1933 the Nazi list was the only one on the ballot and "no" was not an option. The August 1934 plebiscite did allow a "no", but intimidation makes every one of these votes an imperfect gauge of opinion. The paper treats yes votes as a signal of support, and so do we.</p>
+</section>
+
+<!-- Chapter 1: timing -->
+<section class="chapter" id="timing">
+  <div class="wrap grid">
+    <div class="steps">
+      <p class="kicker">Chapter 1 of 5</p>
+      <h2>Support only moves once construction starts</h2>
+      <div class="step" data-hi="0"><p><b>Before anything was built.</b> From September 1930 to March 1933, a town's distance from the future construction sites tells us nothing about how its vote changed.</p></div>
+      <div class="step" data-hi="1"><p><b>Hitler is Chancellor, little is built.</b> March to November 1933 looks the same: no pattern. The first sod was turned in September 1933, but large-scale building only started after the November election, so towns near the future routes were not already on a rising trend.</p></div>
+      <div class="step" data-hi="2"><p><b>Construction under way.</b> From November 1933 to August 1934 the pattern appears. For every 100 km farther from a construction site, support grew by about 0.28 standard deviations less.</p></div>
+      <div class="step" data-hi="-1"><p>The first two periods act as a test run. If towns near the routes were simply more pro-regime, we would see a gap there too. We do not.</p></div>
+    </div>
+    <figure class="stage">
+      <div class="plot" id="plotA" role="img" aria-label="Three scatter plots of town groups by distance to construction against change in support, one per period; only the last shows a downward slope"></div>
+      <figcaption>Each dot is a group of about 130 towns, ranked by distance to the nearest construction site. Vertical: change in support, once the paper's controls are taken out. Line: the fitted slope. Source: our rebuild of the paper's Figure 5.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Chapter 2: size -->
+<section class="chapter" id="size">
+  <div class="wrap grid">
+    <div class="steps">
+      <p class="kicker">Chapter 2 of 5</p>
+      <h2>How big is the effect, and how fragile?</h2>
+      <div class="step" data-spec="0"><p><b>Raw comparison.</b> Distance alone gives a coefficient of −0.095. Towns near construction sites differ in many other ways, so this is an upper bound on what the roads did.</p></div>
+      <div class="step" data-spec="1"><p><b>Compare similar towns.</b> Adding town size, unemployment and the earlier vote cuts the estimate to −0.058.</p></div>
+      <div class="step" data-spec="2"><p><b>Compare towns in the same district.</b> Holding the region fixed raises it back to −0.077. Most of the explanatory power now comes from where a town is.</p></div>
+      <div class="step" data-spec="3"><p><b>Add religion, class and industry.</b> The estimate falls to −0.038, about 40% of the raw figure. It is still about three standard errors from zero.</p></div>
+    </div>
+    <figure class="stage">
+      <div class="tabs" role="group" aria-label="Choose a specification">
+        <button class="chip" data-k="0" aria-pressed="true">Distance only</button>
+        <button class="chip" data-k="1" aria-pressed="false">+ basics</button>
+        <button class="chip" data-k="2" aria-pressed="false">+ district</button>
+        <button class="chip" data-k="3" aria-pressed="false">+ all controls</button>
+      </div>
+      <div class="plot" id="plotB" role="img" aria-label="Coefficient on log distance under four sets of controls"></div>
+      <div class="try">
+        <label for="km">Try it: a town this far from a construction site</label>
+        <div class="slider"><input id="km" type="range" min="0" max="100" value="50"><output id="kmOut" for="km">10 km</output></div>
+        <p id="kmRes" class="result"></p>
+      </div>
+      <figcaption>Coefficient on log distance to the nearest construction site, with 95% ranges. Source: Table 3, Panel A, columns 1 to 4.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Chapter 3: cause -->
+<section class="chapter" id="cause">
+  <div class="wrap grid">
+    <div class="steps">
+      <p class="kicker">Chapter 3 of 5</p>
+      <h2>Are towns near roads just different?</h2>
+      <div class="step" data-hi="-1"><p><b>The worry.</b> Roads are not placed at random. Towns on a planned route could be bigger, more industrial or keener on the regime. A plain regression cannot tell those stories from the effect of the road itself.</p></div>
+      <div class="step" data-hi="-1"><p><b>The fix: use geography.</b> Using terrain data, the authors trace the cheapest route between pairs of cities that were to be linked in the first wave of building, a least-cost path. We measure how far each town sits from those paths. Terrain sets them, not politics. The regime chose the end cities, so they are dropped. This is an instrumental variable (IV) design.</p></div>
+      <div class="step" data-hi="-1"><p><b>Three checks.</b> The path predicts real construction very well. It does not predict vote changes before construction started. And it still predicts the later vote change on its own.</p></div>
+      <div class="step" data-hi="0"><p><b>The answer.</b> The IV estimate is about twice the plain one, and clearly negative with basic controls. With every control and district effects it is −0.081.</p></div>
+      <div class="step" data-hi="1"><p>A larger IV estimate can come from noise in how exposure is measured, among other reasons. We did not test which applies here.</p></div>
+    </div>
+    <figure class="stage">
+      <div class="tabs" role="group" aria-label="Choose controls">
+        <button class="chip" data-h="0" aria-pressed="false">Basic controls</button>
+        <button class="chip" data-h="1" aria-pressed="false">All controls + district</button>
+      </div>
+      <div class="plot" id="plotC" role="img" aria-label="OLS and IV estimates under two sets of controls"></div>
+      <div class="checks" id="checksC"></div>
+      <figcaption>Coefficient on log distance to the nearest construction site. IV with 95% ranges, OLS on the same towns. Source: Table 5.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Chapter 4: why -->
+<section class="chapter" id="why">
+  <div class="wrap grid">
+    <div class="steps">
+      <p class="kicker">Chapter 4 of 5</p>
+      <h2>Jobs or propaganda?</h2>
+      <div class="step" data-hi="0"><p><b>The obvious channel is jobs.</b> Towns where unemployment fell more did show bigger gains in support. A 10-point larger fall goes with about 0.25 standard deviations more support.</p></div>
+      <div class="step" data-hi="1"><p><b>But the jobs were not near the roads.</b> Unemployment fell no more in towns close to construction, and no more within 20 km. The data cover only larger cities with yearbook figures: 256 in our data, 253 in the paper.</p></div>
+      <div class="step" data-hi="2"><p><b>So local jobs are not the main story.</b> The authors argue that the regime sold the Autobahn as a symbol of recovery. They find the distance effect only in areas with strong predicted radio signal, and about three times larger in politically unstable states. We did not replicate those last tests, so that part is their claim, not ours.</p></div>
+    </div>
+    <figure class="stage">
+      <div class="plot" id="plotD" role="img" aria-label="Diagram of three links: highway to votes, unemployment to votes, highway to unemployment"></div>
+      <figcaption>Links between highway proximity, unemployment and votes. The moving dots are an illustration: they show whether a link carries anything, not how big it is. Source: Figure 7 and Appendix Table A.4, columns 1, 3 and 4, basic controls.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Chapter 5: stress -->
+<section class="chapter" id="stress">
+  <div class="wrap grid">
+    <div class="steps">
+      <p class="kicker">Chapter 5 of 5</p>
+      <h2>Our stress test: drop one district at a time</h2>
+      <div class="step" data-hi="-1"><p><b>The idea.</b> One large region could be doing all the work. We re-ran the fullest regression 71 times, each time leaving out every town in one administrative district.</p></div>
+      <div class="step" data-hi="-1"><p id="looSummary"></p></div>
+      <div class="step" data-hi="-1"><p><b>What this does not cover.</b> It tests sensitivity to regions. It says nothing about the instrument, about how votes were recorded, or about what a vote meant in 1934.</p></div>
+    </div>
+    <figure class="stage">
+      <div class="tabs" role="group" aria-label="Jump to a district">
+        <button class="chip" id="jumpNeg" aria-pressed="false">Most negative</button>
+        <button class="chip" id="jumpZero" aria-pressed="false">Closest to zero</button>
+        <select id="distSel" aria-label="Leave out district"></select>
+      </div>
+      <div class="plot" id="plotE" role="img" aria-label="71 estimates, each leaving out one district"></div>
+      <p id="looRes" class="result"></p>
+      <figcaption>Each dot is one estimate of the fully controlled coefficient, leaving out one district. Source: our extension, 71 regressions.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="verdict wrap">
+  <h2 class="h-sm">What we take from this</h2>
+  <ol>
+    <li><b>The pattern is real in this data.</b> It appears only after construction began, survives controls and an instrument, and holds in 70 of 71 leave-one-out runs at the 5% level.</li>
+    <li><b>It is less solid than one number suggests.</b> The estimate shrinks as controls are added, and one district can pull it close to zero.</li>
+    <li><b>Jobs do not explain it.</b> Propaganda is the authors' reading. Our replication is consistent with it but does not test it.</li>
+  </ol>
+</section>
+
+<section class="exam wrap" id="exam" aria-labelledby="examH">
+  <p class="kicker">Test yourself</p>
+  <h2 id="examH">Three exam-style questions</h2>
+  <p class="lede-sm">Like the course exam, they get harder as you go, ending with the assumptions the paper relies on.</p>
+
+  <article class="q">
+    <h3><span class="qn">Question 1</span> Reading the main coefficient</h3>
+    <p>With all controls and district fixed effects, the coefficient on log distance to the nearest construction site is −0.0385 (robust SE 0.0124). How much less does support grow in a town 100 km from a construction site than in a town 10 km away, and is this effect significant at the 5% level?</p>
+  </article>
+
+  <article class="q">
+    <h3><span class="qn">Question 2</span> What the controls change</h3>
+    <p>Adding town size, unemployment and the earlier vote shrinks the coefficient on log distance from −0.095 to −0.058. Using the omitted variable bias formula, explain what must be true about the omitted controls for this to happen, and give an example.</p>
+  </article>
+
+  <article class="q">
+    <h3><span class="qn">Question 3</span> Can we trust the instrument?</h3>
+    <p>The authors instrument distance to construction with distance to the least-cost path, the cheapest route over the terrain between cities the regime planned to link. Describe a scenario in which this instrument violates the exclusion restriction, and explain in which direction it would bias the IV estimate.</p>
+  </article>
+</section>
+
+<section class="check wrap" id="check">
+  <h2 class="h-sm">Did we reproduce the paper?</h2>
+  <p id="matchSummary" class="lede-sm"></p>
+  <details>
+    <summary>Show every coefficient next to the paper</summary>
+    <div class="table-wrap">
+      <table id="scoreTable">
+        <thead><tr><th>Result</th><th class="r">Paper</th><th class="r">Ours</th><th class="r">Match</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="small">Known differences from the authors' own code: 31 terminal cities are flagged in their data while the text says 27, one town changes at the 20 km cutoff, Figure 7 has 256 towns where the text says 253, and one first-stage F statistic is 478.6 against 478.7.</p>
+  </details>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Made by a student group for Empirical Methods (Econ 21), University of Zurich, Fall 2026.</p>
+    <!-- Authors: add real names only if every member agrees, otherwise use a group name. -->
+    <p class="small">Paper: Nico Voigtländer and Hans-Joachim Voth, "Highway to Hitler", <i>AEJ: Applied Economics</i> 18(1), 120 to 159. <a href="https://doi.org/10.1257/app.20180816">doi.org/10.1257/app.20180816</a>. Data and code: the authors' package on <a href="https://doi.org/10.3886/E209608V1">openICPSR</a> and <a href="https://github.com/KaluBalu91/highway-to-hitler">our replication code</a>. Every number on this page comes from the CSV files that code produces. No trackers, no libraries.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="pts.js"></script>
+<script src="app.js"></script>
+<script src="towns.js" defer></script>
+<script src="art.js" defer></script>
+</body>
+</html>
