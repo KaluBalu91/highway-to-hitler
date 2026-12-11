@@ -6,10 +6,17 @@ R replication of Voigtländer & Voth (2026), "Highway to Hitler", *AEJ: Applied 
 (Empirical Methods, University of Zurich, Problem Set 3). The code reproduces Table 3 (Panel A, cols 1-4),
 Table 5, Figures 5 and 7, and our extension (leave-one-district-out estimates of Table 3, col 4).
 
-## Data (not included in this repository)
+## Data
 
-The raw data are not in this repository: they are 2.9 GB and are part of the authors' replication package.
-To run the code:
+**Included:** `data/` holds the analysis dataset we built from the authors' raw data
+(`H2H_analysis_R.csv`, `.dta` and `.rds`: 3,231 towns, the same file in three formats).
+Scripts `02` to `05`, which produce every table and figure in our report, read only this file,
+so they run without downloading anything else.
+
+**Not included:** the authors' raw data and code. They are 2.9 GB and belong to the authors'
+replication package, so they are not redistributed here. They are needed only to rebuild the
+dataset from scratch (`R/01_build_dataset.R`) and for the highway lines of the website map
+(`R/06_export_for_web.R`). To get them:
 
 1. Download the authors' replication package from openICPSR (free login required): https://doi.org/10.3886/E209608V1
 2. Unzip it and rename the folder that contains `code/` and `rawdata/` to `RepPackage`.
@@ -20,7 +27,7 @@ The scripts only read from `RepPackage/` and never modify it.
 ## Folder structure
 
 ```
-RepPackage/                 authors' replication package (download it, see above)
+RepPackage/                 authors' replication package (not included, download it, see above)
 R/00_master.R               runs scripts 01-05 in order (the whole analysis from the raw data)
 R/01_build_dataset.R        builds the analysis dataset from RepPackage/rawdata
 R/02_table3_figure5.R       Table 3 (Panel A, cols 1-4) and Figure 5
@@ -28,7 +35,7 @@ R/03_table5_iv.R            Table 5 (IV regressions with least-cost paths, cols 
 R/04_figure7.R              Figure 7 and the regressions behind it (Table A.4, cols 1, 3, 4)
 R/05_extension_loo.R        extension: leave-one-district-out estimates of Table 3, col 4
 R/06_export_for_web.R       exports town positions, highway sections and Figure 5 points for the website
-data/H2H_analysis_R.*       analysis dataset (.rds, .dta, .csv), created by 01_build_dataset.R
+data/H2H_analysis_R.*       analysis dataset (.rds, .dta, .csv), created by 01_build_dataset.R (included)
 output/                     tables and figures produced by the scripts (included here)
 docs/                       the website (HTML, CSS, JavaScript), published with GitHub Pages
 ```
@@ -40,6 +47,9 @@ docs/                       the website (HTML, CSS, JavaScript), published with 
 3. Run `source("R/00_master.R")`. It runs `R/01_build_dataset.R`, `R/02_table3_figure5.R`,
    `R/03_table5_iv.R`, `R/04_figure7.R` and `R/05_extension_loo.R` in this order (about a minute).
    Each script can also be run on its own, after `01_build_dataset.R`.
+
+**Without the authors' package:** skip step 3 and run `R/02_table3_figure5.R` to `R/05_extension_loo.R`
+one by one (`source("R/02_table3_figure5.R")`, and so on). They use the dataset already in `data/`.
 
 Tested with R 4.3.3, sf 1.0-15 (`03_table5_iv.R` also with R 4.6.1, AER 1.2-17).
 The build takes under a minute.
